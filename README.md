@@ -12,6 +12,13 @@ Rauch–Tung–Striebel smoother. It works on means and covariances, not on dist
 nothing of message passing. The node packages of the
 [ReactiveMP](https://github.com/ReactiveBayes/ReactiveMP.jl) ecosystem build their rules on it.
 
+Since version 1.1 the code lives in
+[ExpectationApproximations](https://github.com/ReactiveBayes/ExpectationApproximations.jl), and this
+package re-exports its module `MPRACompat` unchanged, so the rule packages that use it keep
+working. New code can use the backends of ExpectationApproximations directly; its
+[migration guide](https://reactivebayes.github.io/ExpectationApproximations.jl/stable/migrating/)
+maps each function here to its replacement.
+
 ```julia
 import Pkg; Pkg.add("MessagePassingRulesApproximations")
 ```

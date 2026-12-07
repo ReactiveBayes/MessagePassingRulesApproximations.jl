@@ -53,6 +53,20 @@ normal's spread.
 - [Smoothing](@ref): the Rauch–Tung–Striebel correction of an input's belief from a backward
   message, with either transform.
 
+## Built on ExpectationApproximations
+
+Since version 1.1 the code lives in
+[ExpectationApproximations](https://github.com/ReactiveBayes/ExpectationApproximations.jl), as
+its module `MPRACompat`, and this package re-exports it. The names, signatures and results of 1.0
+are kept, with the two exceptions the docstring below lists. New code can use the backends of
+ExpectationApproximations directly; its
+[migration guide](https://reactivebayes.github.io/ExpectationApproximations.jl/stable/migrating/)
+maps each function of this package to its replacement.
+
+```@docs
+ExpectationApproximations.MPRACompat
+```
+
 ## The common interface
 
 Every method is an [`AbstractApproximationMethod`](@ref), with a name for display.
