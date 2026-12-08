@@ -16,10 +16,11 @@ end
         push!(closure, info.name)
         append!(frontier, values(info.dependencies))
     end
-    # Numerics only: no rule system and no distribution package.
+    # Numerics only: no rule system and no exponential-family machinery. Since 1.1 the code lives in
+    # ExpectationApproximations, which builds on BayesBase and Distributions, so those are allowed;
+    # ExponentialFamily is only a weak dependency of it.
     @test !("MessagePassingRulesBase" in closure)
     @test !("ExponentialFamily" in closure)
-    @test !("Distributions" in closure)
     @test !("ReactiveMP" in closure)
 end
 

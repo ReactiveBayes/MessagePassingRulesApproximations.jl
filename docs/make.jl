@@ -2,6 +2,9 @@
 # `julia --project=docs docs/make.jl`.
 using Documenter, DocumenterInterLinks, DocInventories
 using MessagePassingRulesApproximations
+# Since 1.1 the code and its docstrings live in ExpectationApproximations, which this package
+# re-exports, so the site documents that module too.
+using ExpectationApproximations
 
 # A registered package's site, by its published inventory. A first request to GitHub Pages can take
 # seconds, longer than DocInventories' default timeout of one second, so it waits longer.
@@ -15,12 +18,12 @@ links = InterLinks(
     "MessagePassingRulesBase" => registered("MessagePassingRulesBase"),
 )
 
-DocMeta.setdocmeta!(
-    MessagePassingRulesApproximations, :DocTestSetup, :(using MessagePassingRulesApproximations); recursive = true
-)
+for mod in (MessagePassingRulesApproximations, ExpectationApproximations.MPRACompat)
+    DocMeta.setdocmeta!(mod, :DocTestSetup, :(using MessagePassingRulesApproximations); recursive = true)
+end
 
 makedocs(
-    modules = [MessagePassingRulesApproximations],
+    modules = [MessagePassingRulesApproximations, ExpectationApproximations.MPRACompat],
     sitename = "MessagePassingRulesApproximations.jl",
     # Every docstring appears on a page.
     checkdocs = :all,
